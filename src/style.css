@@ -1,0 +1,243 @@
+/**
+ * Глобальные стили приложения
+ * Включает Tailwind CSS и кастомные стили
+ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Базовые стили === */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+  @apply transition-colors duration-200;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* === Скроллбар === */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-200 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-400 dark:bg-gray-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-500 dark:bg-gray-500;
+}
+
+/* === Слайдеры (range inputs) === */
+
+input[type="range"] {
+  @apply appearance-none bg-transparent cursor-pointer;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  @apply h-2 rounded-full;
+  @apply bg-gray-200 dark:bg-gray-700;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  @apply appearance-none w-4 h-4 rounded-full;
+  @apply bg-primary-500 border-2 border-white;
+  @apply shadow-md cursor-pointer;
+  margin-top: -4px;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"]::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+}
+
+input[type="range"]:disabled::-webkit-slider-thumb {
+  @apply bg-gray-400 cursor-not-allowed;
+}
+
+/* Firefox */
+input[type="range"]::-moz-range-track {
+  @apply h-2 rounded-full;
+  @apply bg-gray-200 dark:bg-gray-700;
+}
+
+input[type="range"]::-moz-range-thumb {
+  @apply w-4 h-4 rounded-full border-0;
+  @apply bg-primary-500;
+  @apply shadow-md cursor-pointer;
+}
+
+/* === Анимации === */
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(0.8);
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s ease-in-out infinite;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.3s ease-out forwards;
+}
+
+@keyframes count-up {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-count {
+  animation: count-up 0.2s ease-out;
+}
+
+/* === Leaflet карта в тёмной теме === */
+
+.dark .leaflet-container {
+  background: #1a1a2e;
+}
+
+.dark .leaflet-control-zoom a {
+  @apply bg-gray-800 text-gray-200 border-gray-700;
+}
+
+.dark .leaflet-control-zoom a:hover {
+  @apply bg-gray-700;
+}
+
+.dark .leaflet-control-attribution {
+  @apply bg-gray-800/80 text-gray-400;
+}
+
+.dark .leaflet-control-attribution a {
+  @apply text-primary-400;
+}
+
+/* === Кастомные утилиты === */
+
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  .glass {
+    @apply bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm;
+  }
+
+  .card {
+    @apply bg-white dark:bg-gray-800 rounded-xl shadow-lg;
+  }
+
+  .gradient-infection {
+    background: linear-gradient(90deg, #22c55e 0%, #84cc16 25%, #eab308 50%, #f97316 75%, #ef4444 100%);
+  }
+}
+
+/* === Переходы между страницами/состояниями === */
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.3s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-up-enter-active,
+.slide-up-leave-active {
+  transition: all 0.3s ease;
+}
+
+.slide-up-enter-from,
+.slide-up-leave-to {
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+/* === Стили для ECharts в тёмной теме === */
+
+.dark .echarts-tooltip {
+  @apply bg-gray-800 border-gray-700 text-gray-200;
+}
+
+/* === Медиа-запросы для мобильных === */
+
+@media (max-width: 768px) {
+  .leaflet-control-zoom {
+    display: none;
+  }
+}
+
+/* === Отключение выделения для интерактивных элементов === */
+
+button,
+input[type="range"] {
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* === Фокус-стили для доступности === */
+
+:focus-visible {
+  @apply outline-none ring-2 ring-primary-500 ring-offset-2;
+  @apply dark:ring-offset-gray-900;
+}
+
+/* === Стили для печати === */
+
+@media print {
+  body {
+    @apply bg-white text-black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

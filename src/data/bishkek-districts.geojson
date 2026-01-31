@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "pervomaysky",
+        "name": "Первомайский",
+        "nameEn": "Pervomaysky",
+        "source": "Nominatim / OSM",
+        "license": "ODbL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.4500, 42.8950],
+            [74.4800, 42.8650],
+            [74.5050, 42.8650],
+            [74.5250, 42.8900],
+            [74.5000, 42.9050],
+            [74.4500, 42.8950]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "oktyabrsky",
+        "name": "Октябрьский",
+        "nameEn": "Oktyabrsky",
+        "source": "Nominatim / OSM",
+        "license": "ODbL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.5300, 42.8250],
+            [74.5650, 42.8250],
+            [74.5650, 42.8600],
+            [74.5300, 42.8600],
+            [74.5300, 42.8250]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "sverdlovsky",
+        "name": "Свердловский",
+        "nameEn": "Sverdlovsky",
+        "source": "Nominatim / OSM",
+        "license": "ODbL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.5550, 42.8800],
+            [74.6050, 42.8800],
+            [74.6050, 42.9150],
+            [74.5550, 42.9150],
+            [74.5550, 42.8800]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "leninsky",
+        "name": "Ленинский",
+        "nameEn": "Leninsky",
+        "source": "Nominatim / OSM",
+        "license": "ODbL"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.5000, 42.8050],
+            [74.5450, 42.8050],
+            [74.5450, 42.8450],
+            [74.5000, 42.8450],
+            [74.5000, 42.8050]
+          ]
+        ]
+      }
+    }
+  ]
+}
